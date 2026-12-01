@@ -60,7 +60,7 @@ export default function Home() {
       className="min-h-screen overflow-hidden bg-[#05070D] text-white"
     >
       {/* NAVIGATION */}
-      <header className="fixed left-0 top-0 z-50 w-full px-6 py-6 md:px-12">
+      <header className="fixed left-0 top-0 z-50 w-full bg-gradient-to-b from-[#05070D]/75 via-[#05070D]/25 to-transparent px-6 py-6 md:px-12">
         <nav className="mx-auto flex max-w-7xl items-center justify-between">
           <Link href="#home" className="text-xl font-black tracking-[0.2em]">
             SATADEEP<span className="text-blue-500">.</span>
@@ -88,19 +88,21 @@ export default function Home() {
       </header>
 
       {/* HERO SECTION */}
-      <section className="relative flex min-h-screen items-center px-6 pt-28 md:px-12">
-        <div className="pointer-events-none absolute right-[-10%] top-[10%] h-[550px] w-[550px] rounded-full bg-blue-600/20 blur-[150px]" />
+      <section className="relative isolate flex min-h-[100svh] items-center px-6 pt-28 md:px-12">
+        {/* FULL-BLEED CINEMATIC BACKGROUND */}
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_74%_12%,rgba(0,119,255,0.30),transparent_42%),linear-gradient(115deg,#05070D_0%,#05070D_43%,#07152B_100%)]" />
+        <div className="pointer-events-none absolute right-[-10%] top-[-12%] h-[650px] w-[650px] rounded-full bg-blue-600/20 blur-[160px]" />
 
-        <div className="pointer-events-none absolute inset-y-0 right-[-8%] hidden w-[85%] md:block">
+        <div className="pointer-events-none absolute inset-y-0 right-[-12%] hidden w-[78%] md:block">
           <Image
             src="/images/hero-portrait.png"
             alt="Satadeep Roy cinematic portrait"
             fill
             priority
-            sizes="(max-width: 1200px) 60vw, 68vw"
+            sizes="100vw"
             className="object-contain object-right-bottom"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#05070D] via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#05070D] via-[#05070D]/35 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#05070D] to-transparent" />
         </div>
 
