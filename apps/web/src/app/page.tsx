@@ -9,12 +9,57 @@ const navigation = [
   { label: "CONTACT", href: "#contact" },
 ];
 
+const skills = [
+  "3D ANIMATION",
+  "VIDEO EDITING",
+  "FILMMAKING",
+  "MOTION GRAPHICS",
+  "GRAPHIC DESIGN",
+  "VISUAL EFFECTS",
+  "PHOTOGRAPHY",
+  "COLOR GRADING",
+  "AI CONTENT CREATION",
+  "SOUND DESIGN",
+];
+
+const videos = [
+  {
+    id: "b6YDt2T-jv4",
+    title: "Sabyasachi & Pampa",
+    category: "FEATURED FILM",
+    description: "A cinematic anniversary film celebrating love and togetherness.",
+    number: "01",
+  },
+  {
+    id: "L9439vfVX1s",
+    title: "Indranil & Kabita",
+    category: "CREATIVE PROJECT",
+    description: "A beautifully designed wedding invitation video.",
+    number: "02",
+  },
+  {
+    id: "UFhUwUCO6Pk",
+    title: "Jayanta & Sampurna",
+    category: "VISUAL STORY",
+    description: "A cinematic pre-wedding visual story.",
+    number: "03",
+  },
+  {
+    id: "GbCEfQE_7Aw",
+    title: "Sampurna Birthday",
+    category: "VIDEO EDITING",
+    description: "A colourful birthday celebration video.",
+    number: "04",
+  },
+];
+
 export default function Home() {
   return (
     <main
       id="home"
       className="min-h-screen overflow-hidden bg-[#05070D] text-white"
     >
+      {/* NAVIGATION */}
       <header className="fixed left-0 top-0 z-50 w-full px-6 py-6 md:px-12">
         <nav className="mx-auto flex max-w-7xl items-center justify-between">
           <Link href="#home" className="text-xl font-black tracking-[0.2em]">
@@ -46,7 +91,6 @@ export default function Home() {
       <section className="relative flex min-h-screen items-center px-6 pt-28 md:px-12">
         <div className="pointer-events-none absolute right-[-10%] top-[10%] h-[550px] w-[550px] rounded-full bg-blue-600/20 blur-[150px]" />
 
-        {/* Hero Portrait */}
         <div className="pointer-events-none absolute inset-y-0 right-[-8%] hidden w-[85%] md:block">
           <Image
             src="/images/hero-portrait.png"
@@ -103,45 +147,287 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ABOUT */}
-      <section id="about" className="border-t border-white/10 px-6 py-28 md:px-12">
-        <div className="mx-auto max-w-7xl">
-          <p className="text-xs tracking-[0.3em] text-blue-400">01 / ABOUT</p>
-          <h2 className="mt-6 text-4xl font-bold md:text-6xl">
-            Creativity has no boundaries.
-          </h2>
-          <p className="mt-6 max-w-2xl leading-8 text-gray-400">
-            I am Satadeep Roy, a filmmaker, editor and creative designer
-            exploring the intersection of storytelling, visual art and
-            technology.
-          </p>
+      {/* ABOUT SECTION */}
+      <section
+        id="about"
+        className="relative border-t border-white/10 px-6 py-28 md:px-12"
+      >
+        <div className="pointer-events-none absolute left-[-10%] top-20 h-80 w-80 rounded-full bg-blue-600/10 blur-[120px]" />
+
+        <div className="relative mx-auto max-w-7xl">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="text-xs tracking-[0.4em] text-blue-400">
+                01 / ABOUT ME
+              </p>
+              <h2 className="mt-6 text-5xl font-black tracking-tight md:text-7xl">
+                BEHIND THE
+                <br />
+                <span className="text-blue-500">CREATION.</span>
+              </h2>
+            </div>
+
+            <p className="max-w-md text-sm leading-7 text-gray-400">
+              A creative mind driven by storytelling, technology and the
+              endless possibilities of visual communication.
+            </p>
+          </div>
+
+          <div className="mt-20 grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+            {/* INTRODUCTION */}
+            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-8 transition duration-500 hover:border-blue-500/40 md:p-12">
+              <p className="text-xs tracking-[0.3em] text-blue-400">
+                WHO AM I?
+              </p>
+
+              <h3 className="mt-8 text-3xl font-bold leading-tight md:text-4xl">
+                Hello, I'm Satadeep Roy.
+                <span className="text-blue-500"> A storyteller at heart.</span>
+              </h3>
+
+              <p className="mt-8 text-base leading-8 text-gray-400">
+                I am a filmmaker, video editor and creative designer
+                passionate about transforming ideas into meaningful
+                visual experiences.
+              </p>
+
+              <p className="mt-5 text-base leading-8 text-gray-400">
+                My creative journey explores the intersection of filmmaking,
+                animation, design and emerging technology. I enjoy
+                experimenting with new visual techniques and building
+                stories that connect with people.
+              </p>
+
+              <div className="mt-10 flex flex-wrap gap-3">
+                <span className="rounded-full border border-blue-500/30 px-5 py-2 text-xs tracking-widest text-blue-300">
+                  VISUAL STORYTELLING
+                </span>
+                <span className="rounded-full border border-white/10 px-5 py-2 text-xs tracking-widest text-gray-300">
+                  CREATIVE THINKING
+                </span>
+                <span className="rounded-full border border-white/10 px-5 py-2 text-xs tracking-widest text-gray-300">
+                  EXPERIMENTATION
+                </span>
+              </div>
+            </div>
+
+            {/* CREATIVE PHILOSOPHY */}
+            <div className="relative flex min-h-[350px] flex-col justify-between overflow-hidden rounded-3xl border border-blue-500/20 bg-gradient-to-br from-blue-950/60 to-[#080B14] p-8 md:p-10">
+              <div className="absolute -right-10 -top-10 h-60 w-60 rounded-full bg-blue-500/20 blur-[90px]" />
+
+              <p className="relative text-xs tracking-[0.3em] text-blue-400">
+                MY CREATIVE PHILOSOPHY
+              </p>
+
+              <div className="relative">
+                <span className="text-6xl font-black text-blue-500">“</span>
+                <h3 className="text-3xl font-bold leading-tight md:text-4xl">
+                  Every frame has a story.
+                  Every story deserves a vision.
+                </h3>
+              </div>
+
+              <p className="relative mt-8 text-xs tracking-[0.25em] text-gray-400">
+                THINK DIFFERENTLY. CREATE FEARLESSLY.
+              </p>
+            </div>
+          </div>
+
+          {/* SKILLS */}
+          <div className="mt-28">
+            <p className="text-xs tracking-[0.3em] text-blue-400">
+              WHAT I DO
+            </p>
+
+            <h3 className="mt-5 text-4xl font-bold md:text-5xl">
+              My Creative Toolkit.
+            </h3>
+
+            <p className="mt-5 max-w-xl leading-7 text-gray-400">
+              A combination of creative disciplines that help me bring
+              ideas to life.
+            </p>
+
+            <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {skills.map((skill, index) => (
+                <div
+                  key={skill}
+                  className="group flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition duration-300 hover:-translate-y-1 hover:border-blue-500/50 hover:bg-blue-500/[0.06]"
+                >
+                  <div className="flex items-center gap-5">
+                    <span className="text-xs text-blue-500">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-sm font-semibold tracking-wider text-gray-300 transition group-hover:text-white">
+                      {skill}
+                    </span>
+                  </div>
+                  <span className="text-blue-500 opacity-0 transition group-hover:opacity-100">
+                    ↗
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* EDUCATION */}
+          <div className="mt-28 grid gap-12 lg:grid-cols-2">
+            <div>
+              <p className="text-xs tracking-[0.3em] text-blue-400">
+                EDUCATION
+              </p>
+              <h3 className="mt-5 text-4xl font-bold md:text-5xl">
+                Learning never stops.
+              </h3>
+            </div>
+
+            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-8 transition hover:border-blue-500/40 md:p-10">
+              <div className="flex items-center justify-between gap-4">
+                <span className="text-xs tracking-widest text-blue-400">
+                  2023 — 2026
+                </span>
+                <span className="rounded-full border border-blue-500/30 px-4 py-1 text-[10px] tracking-widest text-blue-300">
+                  BACHELOR'S
+                </span>
+              </div>
+
+              <h4 className="mt-8 text-2xl font-bold">
+                B.Sc. in Animation & Digital Filmmaking
+              </h4>
+
+              <p className="mt-4 text-sm leading-7 text-gray-400">
+                Institute of Management Studies (IMS), Kolkata
+              </p>
+
+              <div className="mt-8 h-px w-full bg-white/10" />
+
+              <p className="mt-6 text-xs tracking-[0.2em] text-gray-500">
+                ANIMATION · FILMMAKING · DIGITAL MEDIA
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* WORK */}
-      <section id="work" className="border-t border-white/10 px-6 py-28 md:px-12">
-        <div className="mx-auto max-w-7xl">
-          <p className="text-xs tracking-[0.3em] text-blue-400">
+      {/* YOUTUBE GLASSMORPHISM GALLERY */}
+      <section
+        id="work"
+        className="relative overflow-hidden border-t border-white/10 px-6 py-28 md:px-12"
+      >
+        <div className="pointer-events-none absolute left-[-10%] top-20 h-96 w-96 rounded-full bg-blue-600/10 blur-[130px]" />
+
+        <div className="pointer-events-none absolute bottom-0 right-[-10%] h-96 w-96 rounded-full bg-purple-600/10 blur-[130px]" />
+
+        <div className="relative mx-auto max-w-7xl">
+          <p className="text-xs tracking-[0.4em] text-blue-400">
             02 / SELECTED WORK
           </p>
-          <h2 className="mt-6 text-4xl font-bold md:text-6xl">
-            Stories worth watching.
-          </h2>
-          <p className="mt-6 text-gray-400">
-            My filmmaking, editing and visual experiments will live here.
-          </p>
+
+          <div className="mt-6 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <h2 className="text-5xl font-black tracking-tight md:text-7xl">
+              WATCH MY
+              <br />
+              <span className="text-blue-500">CREATIONS.</span>
+            </h2>
+
+            <p className="max-w-md text-sm leading-7 text-gray-400">
+              Films, edits and visual experiments.
+              A collection of stories told through my lens.
+            </p>
+          </div>
+
+          {/* VIDEO CARDS */}
+          <div className="mt-16 grid gap-7 md:grid-cols-2">
+            {videos.map((video) => (
+              <a
+                key={video.id}
+                href={`https://www.youtube.com/watch?v=${video.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Watch ${video.title} on YouTube`}
+                className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-3 shadow-2xl shadow-blue-950/10 backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-blue-400/60 hover:bg-blue-500/[0.06] hover:shadow-blue-500/10"
+              >
+                {/* THUMBNAIL */}
+                <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#101827]">
+                  <img
+                    src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                    alt={`${video.title} YouTube thumbnail`}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/20" />
+
+                  {/* CATEGORY */}
+                  <span className="absolute left-5 top-5 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-[10px] tracking-[0.2em] text-white backdrop-blur-xl">
+                    {video.category}
+                  </span>
+
+                  {/* PLAY BUTTON */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/60 bg-white/20 text-2xl text-white shadow-lg backdrop-blur-xl transition duration-500 group-hover:scale-125 group-hover:bg-blue-600/80">
+                      ▶
+                    </div>
+                  </div>
+
+                  {/* VIDEO NUMBER */}
+                  <span className="absolute bottom-5 left-5 text-xs tracking-[0.3em] text-white/80">
+                    VIDEO {video.number}
+                  </span>
+
+                  {/* YOUTUBE LABEL */}
+                  <span className="absolute bottom-5 right-5 rounded-full bg-red-600 px-3 py-1.5 text-[10px] font-bold tracking-wider text-white">
+                    YOUTUBE ↗
+                  </span>
+                </div>
+
+                {/* CARD DETAILS */}
+                <div className="flex items-center justify-between gap-4 px-4 py-5">
+                  <div>
+                    <h3 className="text-xl font-bold text-white transition group-hover:text-blue-400">
+                      {video.title}
+                    </h3>
+                    <p className="mt-2 text-xs leading-6 text-gray-400">
+                      {video.description}
+                    </p>
+                    <p className="mt-3 text-[10px] tracking-[0.2em] text-blue-400">
+                      WATCH PROJECT ↗
+                    </p>
+                  </div>
+
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 text-lg text-blue-400 transition duration-300 group-hover:rotate-45 group-hover:border-blue-400 group-hover:bg-blue-500/20">
+                    ↗
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+
+          <div className="mt-16 border-t border-white/10 pt-10 text-center">
+            <p className="text-sm text-gray-400">
+              Every frame tells a story. Every creation leaves a mark.
+            </p>
+            <p className="mt-3 text-xs tracking-[0.3em] text-blue-400">
+              MORE CREATIONS COMING SOON.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* CONTACT */}
-      <section id="contact" className="border-t border-white/10 px-6 py-28 md:px-12">
+      {/* CONTACT SECTION */}
+      <section
+        id="contact"
+        className="border-t border-white/10 px-6 py-28 md:px-12"
+      >
         <div className="mx-auto max-w-7xl">
           <p className="text-xs tracking-[0.3em] text-blue-400">
             03 / CONTACT
           </p>
+
           <h2 className="mt-6 text-4xl font-bold md:text-6xl">
             Have a story to create?
           </h2>
+
           <a
             href="mailto:roysatadip2@gmail.com"
             className="mt-8 inline-block text-lg text-blue-400 hover:text-blue-300"
@@ -151,6 +437,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FOOTER */}
       <footer className="border-t border-white/10 px-6 py-8 text-center text-xs tracking-widest text-gray-500">
         © 2026 SATADEEP ROY. ALL RIGHTS RESERVED.
       </footer>
