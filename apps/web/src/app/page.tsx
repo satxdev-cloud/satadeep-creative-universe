@@ -60,12 +60,16 @@ export default function Home() {
       className="min-h-screen overflow-hidden bg-[#05070D] text-white"
     >
       {/* NAVIGATION */}
-      <header className="fixed left-0 top-0 z-50 w-full bg-gradient-to-b from-[#05070D]/75 via-[#05070D]/25 to-transparent px-6 py-6 md:px-12">
+      <header className="fixed left-0 top-0 z-50 w-full bg-[#05070D]/90 px-4 py-4 backdrop-blur-md md:bg-transparent md:px-12 md:py-6 md:backdrop-blur-none">
         <nav className="mx-auto flex max-w-7xl items-center justify-between">
-          <Link href="#home" className="text-xl font-black tracking-[0.2em]">
+          <Link
+            href="#home"
+            className="text-base font-black tracking-[0.18em] sm:text-lg md:text-xl"
+          >
             SATADEEP<span className="text-blue-500">.</span>
           </Link>
 
+          {/* Desktop Navigation */}
           <div className="hidden items-center gap-8 md:flex">
             {navigation.map((item) => (
               <Link
@@ -78,41 +82,92 @@ export default function Home() {
             ))}
           </div>
 
+          {/* Desktop Contact Button */}
           <Link
             href="#contact"
-            className="rounded-full border border-blue-500/60 px-5 py-2 text-xs tracking-widest transition hover:bg-blue-500"
+            className="hidden rounded-full border border-blue-500/60 px-5 py-2 text-xs tracking-widest transition hover:bg-blue-500 md:block"
           >
             LET'S TALK ↗
           </Link>
+
+          {/* Mobile Menu */}
+          <details className="relative md:hidden">
+            <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full border border-white/25 bg-white/[0.04] px-4 py-2.5 text-[11px] font-semibold tracking-widest text-white [&::-webkit-details-marker]:hidden">
+              MENU
+              <span className="text-blue-400">☰</span>
+            </summary>
+
+            <div className="absolute right-0 top-14 flex w-56 flex-col gap-5 rounded-xl border border-white/10 bg-[#080B14] p-5 shadow-2xl">
+              {navigation.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className="text-xs tracking-[0.18em] text-gray-300 transition hover:text-blue-400"
+                >
+                  {item.label}
+                </Link>
+              ))}
+
+              <Link
+                href="#contact"
+                className="rounded-full border border-blue-500/60 px-4 py-2 text-center text-xs tracking-widest transition hover:bg-blue-500"
+              >
+                LET'S TALK ↗
+              </Link>
+            </div>
+          </details>
         </nav>
       </header>
 
       {/* HERO SECTION */}
-      <section className="relative isolate flex min-h-[100svh] items-center px-6 pt-28 md:px-12">
-        {/* FULL-BLEED CINEMATIC BACKGROUND */}
+      <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden px-5 pb-12 pt-24 sm:px-6 sm:pt-20 md:px-12 md:pb-0 md:pt-36">
+        {/* CINEMATIC BACKGROUND */}
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_74%_12%,rgba(0,119,255,0.30),transparent_42%),linear-gradient(115deg,#05070D_0%,#05070D_43%,#07152B_100%)]" />
-        <div className="pointer-events-none absolute right-[-10%] top-[-12%] h-[650px] w-[650px] rounded-full bg-blue-600/20 blur-[160px]" />
 
-        <div className="pointer-events-none absolute inset-y-0 right-[-12%] hidden w-[78%] md:block">
+        <div className="pointer-events-none absolute right-[-10%] top-[-12%] -z-10 h-[650px] w-[650px] rounded-full bg-blue-600/20 blur-[160px]" />
+
+        {/* MOBILE CINEMATIC PORTRAIT BACKGROUND */}
+        <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden md:hidden">
+          <Image
+            src="/images/hero-portrait.png"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[center_20%] opacity-50"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#05070D]/45 via-[#05070D]/65 to-[#05070D]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#05070D]/55 via-transparent to-[#05070D]/45" />
+        </div>
+
+        {/* RIGHT-ALIGNED FULL HEIGHT PORTRAIT */}
+        <div className="pointer-events-none absolute right-0 top-[-110px] bottom-0 -z-10 hidden w-[78%] overflow-hidden md:block">
           <Image
             src="/images/hero-portrait.png"
             alt="Satadeep Roy cinematic portrait"
             fill
             priority
-            sizes="100vw"
-            className="object-contain object-right-bottom"
+            sizes="78vw"
+            className="object-cover object-[0%_center]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#05070D] via-[#05070D]/35 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#05070D] to-transparent" />
+
+          {/* LEFT SIDE DARK GRADIENT */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#05070D] via-[#05070D]/55 to-transparent" />
+
+          {/* BOTTOM FADE */}
+          <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#05070D] via-[#05070D]/30 to-transparent" />
+
+          {/* TOP FADE */}
+          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#05070D]/40 to-transparent" />
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-7xl">
           <div className="max-w-3xl">
-            <p className="mb-8 text-xs tracking-[0.4em] text-blue-400">
+            <p className="mb-6 max-w-full text-[10px] tracking-[0.22em] text-blue-400 sm:mb-8 sm:text-xs sm:tracking-[0.4em]">
               FILMMAKER · EDITOR · VISUAL STORYTELLER
             </p>
 
-            <h1 className="text-5xl font-black leading-[1.05] tracking-tight sm:text-7xl lg:text-8xl">
+            <h1 className="text-[clamp(2.65rem,10vw,3.5rem)] font-black leading-[1.04] tracking-tight sm:text-7xl lg:text-8xl">
               I CREATE.
               <br />
               I EXPERIMENT.
@@ -120,28 +175,28 @@ export default function Home() {
               <span className="text-blue-500">I TELL STORIES.</span>
             </h1>
 
-            <p className="mt-8 max-w-xl text-base leading-8 text-gray-400 md:text-lg">
+            <p className="mt-6 max-w-xl text-sm leading-7 text-gray-400 sm:mt-8 sm:text-base sm:leading-8 md:text-lg">
               Transforming imagination into visual experiences through
               filmmaking, editing, design and technology.
             </p>
 
-            <div className="mt-10 flex flex-wrap gap-4">
+            <div className="mt-8 flex w-full flex-col gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:gap-4">
               <Link
                 href="#work"
-                className="rounded-full bg-blue-600 px-8 py-4 text-sm font-semibold transition hover:bg-blue-500"
+                className="inline-flex w-full items-center justify-center rounded-full bg-blue-600 px-6 py-3.5 text-center text-xs font-semibold transition hover:bg-blue-500 sm:w-auto sm:px-8 sm:py-4 sm:text-sm"
               >
                 EXPLORE MY WORK ↗
               </Link>
 
               <Link
                 href="#about"
-                className="rounded-full border border-white/20 px-8 py-4 text-sm transition hover:border-blue-400"
+                className="inline-flex w-full items-center justify-center rounded-full border border-white/20 px-6 py-3.5 text-center text-xs transition hover:border-blue-400 sm:w-auto sm:px-8 sm:py-4 sm:text-sm"
               >
                 DISCOVER MY STORY
               </Link>
             </div>
 
-            <div className="mt-24 flex items-center gap-4 text-xs tracking-[0.3em] text-gray-500">
+            <div className="mt-16 flex items-center gap-4 text-[10px] tracking-[0.25em] text-gray-500 sm:mt-24 sm:text-xs sm:tracking-[0.3em]">
               <span className="h-px w-12 bg-blue-500" />
               SCROLL TO EXPLORE
             </div>
@@ -162,6 +217,7 @@ export default function Home() {
               <p className="text-xs tracking-[0.4em] text-blue-400">
                 01 / ABOUT ME
               </p>
+
               <h2 className="mt-6 text-5xl font-black tracking-tight md:text-7xl">
                 BEHIND THE
                 <br />
@@ -176,7 +232,6 @@ export default function Home() {
           </div>
 
           <div className="mt-20 grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
-            {/* INTRODUCTION */}
             <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-8 transition duration-500 hover:border-blue-500/40 md:p-12">
               <p className="text-xs tracking-[0.3em] text-blue-400">
                 WHO AM I?
@@ -204,16 +259,17 @@ export default function Home() {
                 <span className="rounded-full border border-blue-500/30 px-5 py-2 text-xs tracking-widest text-blue-300">
                   VISUAL STORYTELLING
                 </span>
+
                 <span className="rounded-full border border-white/10 px-5 py-2 text-xs tracking-widest text-gray-300">
                   CREATIVE THINKING
                 </span>
+
                 <span className="rounded-full border border-white/10 px-5 py-2 text-xs tracking-widest text-gray-300">
                   EXPERIMENTATION
                 </span>
               </div>
             </div>
 
-            {/* CREATIVE PHILOSOPHY */}
             <div className="relative flex min-h-[350px] flex-col justify-between overflow-hidden rounded-3xl border border-blue-500/20 bg-gradient-to-br from-blue-950/60 to-[#080B14] p-8 md:p-10">
               <div className="absolute -right-10 -top-10 h-60 w-60 rounded-full bg-blue-500/20 blur-[90px]" />
 
@@ -223,6 +279,7 @@ export default function Home() {
 
               <div className="relative">
                 <span className="text-6xl font-black text-blue-500">“</span>
+
                 <h3 className="text-3xl font-bold leading-tight md:text-4xl">
                   Every frame has a story.
                   Every story deserves a vision.
@@ -260,10 +317,12 @@ export default function Home() {
                     <span className="text-xs text-blue-500">
                       {String(index + 1).padStart(2, "0")}
                     </span>
+
                     <span className="text-sm font-semibold tracking-wider text-gray-300 transition group-hover:text-white">
                       {skill}
                     </span>
                   </div>
+
                   <span className="text-blue-500 opacity-0 transition group-hover:opacity-100">
                     ↗
                   </span>
@@ -278,6 +337,7 @@ export default function Home() {
               <p className="text-xs tracking-[0.3em] text-blue-400">
                 EDUCATION
               </p>
+
               <h3 className="mt-5 text-4xl font-bold md:text-5xl">
                 Learning never stops.
               </h3>
@@ -288,6 +348,7 @@ export default function Home() {
                 <span className="text-xs tracking-widest text-blue-400">
                   2023 — 2026
                 </span>
+
                 <span className="rounded-full border border-blue-500/30 px-4 py-1 text-[10px] tracking-widest text-blue-300">
                   BACHELOR'S
                 </span>
@@ -311,7 +372,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* YOUTUBE GLASSMORPHISM GALLERY */}
+      {/* SELECTED WORK */}
       <section
         id="work"
         className="relative overflow-hidden border-t border-white/10 px-6 py-28 md:px-12"
@@ -338,7 +399,6 @@ export default function Home() {
             </p>
           </div>
 
-          {/* VIDEO CARDS */}
           <div className="mt-16 grid gap-7 md:grid-cols-2">
             {videos.map((video) => (
               <a
@@ -347,9 +407,8 @@ export default function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Watch ${video.title} on YouTube`}
-                className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-3 shadow-2xl shadow-blue-950/10 backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-blue-400/60 hover:bg-blue-500/[0.06] hover:shadow-blue-500/10"
+                className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-3 shadow-2xl shadow-blue-950/10 backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-blue-400/60 hover:bg-blue-500/[0.06]"
               >
-                {/* THUMBNAIL */}
                 <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#101827]">
                   <img
                     src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
@@ -360,38 +419,35 @@ export default function Home() {
 
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/20" />
 
-                  {/* CATEGORY */}
                   <span className="absolute left-5 top-5 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-[10px] tracking-[0.2em] text-white backdrop-blur-xl">
                     {video.category}
                   </span>
 
-                  {/* PLAY BUTTON */}
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/60 bg-white/20 text-2xl text-white shadow-lg backdrop-blur-xl transition duration-500 group-hover:scale-125 group-hover:bg-blue-600/80">
                       ▶
                     </div>
                   </div>
 
-                  {/* VIDEO NUMBER */}
                   <span className="absolute bottom-5 left-5 text-xs tracking-[0.3em] text-white/80">
                     VIDEO {video.number}
                   </span>
 
-                  {/* YOUTUBE LABEL */}
                   <span className="absolute bottom-5 right-5 rounded-full bg-red-600 px-3 py-1.5 text-[10px] font-bold tracking-wider text-white">
                     YOUTUBE ↗
                   </span>
                 </div>
 
-                {/* CARD DETAILS */}
                 <div className="flex items-center justify-between gap-4 px-4 py-5">
                   <div>
                     <h3 className="text-xl font-bold text-white transition group-hover:text-blue-400">
                       {video.title}
                     </h3>
+
                     <p className="mt-2 text-xs leading-6 text-gray-400">
                       {video.description}
                     </p>
+
                     <p className="mt-3 text-[10px] tracking-[0.2em] text-blue-400">
                       WATCH PROJECT ↗
                     </p>
@@ -409,6 +465,7 @@ export default function Home() {
             <p className="text-sm text-gray-400">
               Every frame tells a story. Every creation leaves a mark.
             </p>
+
             <p className="mt-3 text-xs tracking-[0.3em] text-blue-400">
               MORE CREATIONS COMING SOON.
             </p>
@@ -416,7 +473,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CONTACT SECTION */}
+      {/* CONTACT */}
       <section
         id="contact"
         className="border-t border-white/10 px-6 py-28 md:px-12"
