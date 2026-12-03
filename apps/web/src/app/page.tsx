@@ -493,6 +493,79 @@ export default function Home() {
           >
             roysatadip2@gmail.com ↗
           </a>
+
+          <div className="mt-12">
+            <p className="text-xs tracking-[0.3em] text-blue-400">
+              CONNECT WITH ME
+            </p>
+            <p className="mt-3 max-w-xl text-sm leading-7 text-gray-400">
+              Follow my work, explore my portfolio, or get in touch.
+            </p>
+
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              {[
+                {
+                  name: "Instagram",
+                  href: "https://www.instagram.com/satadeep_xd?bqrl=czh5eWd1bGRjOTFn",
+                  logo: "https://cdn.simpleicons.org/instagram/E4405F",
+                },
+                {
+                  name: "WhatsApp",
+                  href: "https://wa.me/917679752971",
+                  logo: "https://cdn.simpleicons.org/whatsapp/25D366",
+                },
+                {
+                  name: "Gmail",
+                  href: "mailto:roysatadip2@gmail.com",
+                  logo: "https://cdn.simpleicons.org/gmail/EA4335",
+                },
+                {
+                  name: "Facebook",
+                  href: "https://www.facebook.com/share/1CzFBYXLZt/",
+                  logo: "https://cdn.simpleicons.org/facebook/1877F2",
+                },
+                {
+                  name: "YouTube",
+                  href: "https://www.youtube.com/channel/UCx7ohrPNHpO_3nteBZjvpWg",
+                  logo: "https://cdn.simpleicons.org/youtube/FF0033",
+                },
+                {
+                  name: "LinkedIn",
+                  href: "https://www.linkedin.com/in/satadeep-roy/",
+                  logo: "https://cdn.simpleicons.org/linkedin/0A66C2",
+                },
+                {
+                  name: "Behance",
+                  href: "https://www.behance.net/satadeeproy",
+                  logo: "https://cdn.simpleicons.org/behance/1769FF",
+                },
+              ].map((social) => (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target={social.href.startsWith("mailto:") ? undefined : "_blank"}
+                  rel={social.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                  aria-label={`Open SATADEEP ROY on ${social.name}`}
+                  className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4 transition duration-300 hover:-translate-y-1 hover:border-blue-400/50 hover:bg-blue-500/[0.07] hover:shadow-[0_0_24px_rgba(59,130,246,0.12)]"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05]">
+                    <img
+                      src={social.logo}
+                      alt=""
+                      loading="lazy"
+                      className="h-5 w-5 object-contain"
+                    />
+                  </span>
+                  <span className="text-sm font-semibold text-gray-300 transition group-hover:text-white">
+                    {social.name}
+                  </span>
+                  <span className="ml-auto text-blue-400 opacity-0 transition group-hover:opacity-100">
+                    ↗
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
