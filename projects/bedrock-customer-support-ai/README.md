@@ -11,6 +11,9 @@ A separate Lambda Function URL is configured for response streaming. A bounded p
 ## Features
 
 - Amazon Bedrock Converse API for response generation
+- Token-efficiency utilities: approximate token estimation with tokenizer injection, context pruning, safe prompt compression, and response-size controls
+- Automatic complexity-based routing across low-cost, standard, and high-capability model tiers
+- Optional inference-cost estimation when current model prices are configured
 - Bedrock streaming responses using `converse_stream`
 - DynamoDB FAQ response cache with TTL
 - Fast, standard, and high-quality model tiers
@@ -66,7 +69,7 @@ curl -X POST "$API_URL/chat" \
   -d '{"query":"What is Amazon S3?","latency":"low"}'
 ```
 
-For streaming, send the same JSON body to the IAM-authenticated Function URL using an AWS SigV4-capable client such as `awscurl`.
+The `latency` field is optional. Omit it (or set it to `auto`) to route simple questions to the low-cost model, medium questions to the standard model, and complex questions to the high-capability model. Set `low`, `standard`, or `high` to request a specific tier. Response token limits are also adjusted by query complexity.\n\nRun the local unit tests from the `src` directory with `python -m unittest test_cost_optimization.py`. Token estimates use a rough fallback unless a model-specific tokenizer is supplied; do not treat estimates as exact billing counts. Configure current per-model token prices before using cost estimates.\n\nFor streaming, send the same JSON body to the IAM-authenticated Function URL using an AWS SigV4-capable client such as `awscurl`.
 
 ## Optional Knowledge Base
 
