@@ -196,7 +196,7 @@ def run_workflow(steps):
         started = time.perf_counter()
         query = clean_query(step.get("prompt", ""))
         model_id, tokens, temperature = choose_model(
-            query, step.get("latency", "standard")
+            query, step.get("latency", "auto")
         )
         context = retrieve_context(query)
         response_text = invoke(
