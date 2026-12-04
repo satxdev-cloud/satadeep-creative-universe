@@ -16,7 +16,8 @@ A separate Lambda Function URL is configured for response streaming. A bounded p
 - Fast, standard, and high-quality model tiers
 - Optional Bedrock Knowledge Base retrieval (RAG)
 - Parallel processing for up to five independent workflow steps
-- CloudWatch Embedded Metric Format logs for latency, cache hits, requests, and status
+- CloudWatch operational metrics, request metrics, and a provisioned observability dashboard
+- AWS X-Ray active tracing and reusable business-impact/satisfaction metrics
 - AWS SAM template for API Gateway, Lambda, DynamoDB, and streaming Function URL
 
 ## Project structure
