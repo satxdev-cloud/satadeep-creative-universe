@@ -255,8 +255,8 @@ def handler(event, context):
         metrics_publisher.track_request(
             request_id=getattr(context, "aws_request_id", "unknown"),
             model_id=result.get("model_id", "unknown"),
-            prompt_tokens=0,
-            completion_tokens=0,
+            prompt_tokens=None,
+            completion_tokens=None,
             latency_ms=result.get("latency_ms", 0),
             error_occurred=False,
         )
@@ -266,7 +266,7 @@ def handler(event, context):
     except Exception:
         metrics_publisher.track_request(
             request_id=getattr(context, "aws_request_id", "unknown"),
-            model_id="unknown", prompt_tokens=0, completion_tokens=0,
+            model_id="unknown", prompt_tokens=None, completion_tokens=None,
             latency_ms=0, error_occurred=True,
         )
         log.exception("request failed")
