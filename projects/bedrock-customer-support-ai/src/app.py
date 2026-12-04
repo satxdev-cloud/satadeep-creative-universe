@@ -9,6 +9,9 @@ from datetime import datetime, timezone
 
 import boto3
 from botocore.exceptions import ClientError
+from observability import GenAIMetricsPublisher, trace_request
+
+metrics_publisher = GenAIMetricsPublisher()
 
 log = logging.getLogger()
 log.setLevel(logging.INFO)
@@ -242,17 +245,30 @@ def parse_event_body(event):
     return json.loads(raw) if isinstance(raw, str) else raw
 
 
+@trace_request
 def handler(event, context):
     try:
         data = parse_event_body(event)
         if "workflow" in data:
             return http_response(200, run_workflow(data["workflow"]))
-        return http_response(
-            200, answer(data.get("query", ""), data.get("latency", "standard"))
+        result = answer(data.get("query", ""), data.get("latency", "standard"))
+        metrics_publisher.track_request(
+            request_id=getattr(context, "aws_request_id", "unknown"),
+            model_id=result.get("model_id", "unknown"),
+            prompt_tokens=0,
+            completion_tokens=0,
+            latency_ms=result.get("latency_ms", 0),
+            error_occurred=False,
         )
+        return http_response(200, result)
     except ValueError as exc:
         return http_response(400, {"error": str(exc)})
     except Exception:
+        metrics_publisher.track_request(
+            request_id=getattr(context, "aws_request_id", "unknown"),
+            model_id="unknown", prompt_tokens=0, completion_tokens=0,
+            latency_ms=0, error_occurred=True,
+        )
         log.exception("request failed")
         return http_response(
             502,
