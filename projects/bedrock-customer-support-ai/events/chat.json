@@ -1,0 +1,10 @@
+{
+  "version": "2.0",
+  "routeKey": "POST /chat",
+  "rawPath": "/chat",
+  "headers": {
+    "content-type": "application/json"
+  },
+  "body": "{\"query\":\"What is Amazon S3?\",\"latency\":\"low\"}",
+  "isBase64Encoded": false
+}
