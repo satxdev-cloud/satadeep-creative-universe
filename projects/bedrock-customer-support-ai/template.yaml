@@ -1,0 +1,104 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Responsive customer support AI using Amazon Bedrock
+
+Parameters:
+  FastModelId:
+    Type: String
+    Default: amazon.nova-micro-v1:0
+  StandardModelId:
+    Type: String
+    Default: amazon.nova-lite-v1:0
+  QualityModelId:
+    Type: String
+    Default: amazon.nova-pro-v1:0
+  KnowledgeBaseId:
+    Type: String
+    Default: ''
+  CacheTtlDays:
+    Type: Number
+    Default: 7
+    MinValue: 1
+    MaxValue: 30
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 60
+    MemorySize: 512
+    Environment:
+      Variables:
+        CACHE_TABLE: !Ref PrecomputedResponses
+        FAST_MODEL_ID: !Ref FastModelId
+        STANDARD_MODEL_ID: !Ref StandardModelId
+        QUALITY_MODEL_ID: !Ref QualityModelId
+        KNOWLEDGE_BASE_ID: !Ref KnowledgeBaseId
+        CACHE_TTL_DAYS: !Ref CacheTtlDays
+
+Resources:
+  PrecomputedResponses:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: query_hash
+          AttributeType: S
+      KeySchema:
+        - AttributeName: query_hash
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expires_at
+        Enabled: true
+      SSESpecification:
+        SSEEnabled: true
+
+  CustomerSupportFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: app.handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PrecomputedResponses
+        - Statement:
+            - Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+                - bedrock:InvokeModelWithResponseStream
+                - bedrock:Retrieve
+              Resource: '*'
+      Events:
+        ChatApi:
+          Type: HttpApi
+          Properties:
+            Path: /chat
+            Method: POST
+
+  CustomerSupportStreamingFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: app.streaming_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PrecomputedResponses
+        - Statement:
+            - Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+                - bedrock:InvokeModelWithResponseStream
+                - bedrock:Retrieve
+              Resource: '*'
+      FunctionUrlConfig:
+        AuthType: AWS_IAM
+        InvokeMode: RESPONSE_STREAM
+
+Outputs:
+  ApiUrl:
+    Description: HTTP API base URL; append /chat
+    Value: !Sub 'https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com'
+  StreamingFunctionUrl:
+    Description: IAM-authenticated streaming Function URL
+    Value: !GetAtt CustomerSupportStreamingFunctionUrl.FunctionUrl
+  CacheTableName:
+    Value: !Ref PrecomputedResponses
