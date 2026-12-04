@@ -1,0 +1,130 @@
+{
+  "widgets": [
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Requests and errors",
+        "view": "timeSeries",
+        "stat": "Sum",
+        "period": 300,
+        "metrics": [
+          [
+            "GenAICustomerSupport",
+            "RequestCount"
+          ],
+          [
+            "GenAICustomerSupport",
+            "ErrorCount"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Model latency",
+        "view": "timeSeries",
+        "stat": "Average",
+        "period": 300,
+        "metrics": [
+          [
+            "GenAICustomerSupport",
+            "Latency"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Token usage",
+        "view": "timeSeries",
+        "stat": "Sum",
+        "period": 300,
+        "metrics": [
+          [
+            "GenAICustomerSupport",
+            "PromptTokens"
+          ],
+          [
+            "GenAICustomerSupport",
+            "CompletionTokens"
+          ],
+          [
+            "GenAICustomerSupport",
+            "TotalTokens"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Customer satisfaction",
+        "view": "timeSeries",
+        "stat": "Average",
+        "period": 3600,
+        "metrics": [
+          [
+            "GenAIBusinessImpact",
+            "UserSatisfactionRating"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 12,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Feedback volume",
+        "view": "timeSeries",
+        "stat": "Sum",
+        "period": 3600,
+        "metrics": [
+          [
+            "GenAIBusinessImpact",
+            "FeedbackCount"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 12,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Resolved without agent",
+        "view": "timeSeries",
+        "stat": "Sum",
+        "period": 3600,
+        "metrics": [
+          [
+            "GenAIBusinessImpact",
+            "ResolvedWithoutAgent"
+          ]
+        ]
+      }
+    }
+  ]
+}
