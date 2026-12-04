@@ -47,7 +47,7 @@ def estimate_tokens(text: str, model_type: str = "default",
     chars_per_token = {"claude": 3.8, "llama": 4.0, "nova": 4.0}.get(
         model_type.lower(), 4.0
     )
-    return max(1, (len(text) + int(chars_per_token) - 1) // int(chars_per_token))
+    return max(1, int((len(text) + chars_per_token - 1) // chars_per_token))
 
 
 def prune_context(conversation_history: list[dict[str, str]],
