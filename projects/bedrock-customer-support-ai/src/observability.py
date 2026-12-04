@@ -36,7 +36,9 @@ class GenAIMetricsPublisher:
     def track_request(self, request_id, model_id, prompt_tokens, completion_tokens, latency_ms, error_occurred=False):
         # Request IDs belong in logs/traces, not metric dimensions (high cardinality).
         dims = [{"Name":"ModelId", "Value":str(model_id)[:250]}]; now = datetime.now(timezone.utc)
-        values = [("PromptTokens",prompt_tokens,"Count"),("CompletionTokens",completion_tokens,"Count"),("TotalTokens",prompt_tokens+completion_tokens,"Count"),("Latency",latency_ms,"Milliseconds"),("RequestCount",1,"Count"),("ErrorCount",int(bool(error_occurred)),"Count")]
+        values = [("Latency",latency_ms,"Milliseconds"),("RequestCount",1,"Count"),("ErrorCount",int(bool(error_occurred)),"Count")]
+        if prompt_tokens is not None and completion_tokens is not None:
+            values.extend([("PromptTokens",prompt_tokens,"Count"),("CompletionTokens",completion_tokens,"Count"),("TotalTokens",prompt_tokens+completion_tokens,"Count")])
         points = [{"MetricName":n,"Dimensions":dims,"Value":float(v),"Unit":u,"Timestamp":now} for n,v,u in values]
         try:
             self.cloudwatch.put_metric_data(Namespace=self.namespace, MetricData=points)
