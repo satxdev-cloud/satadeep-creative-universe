@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 import boto3
 from botocore.exceptions import ClientError
 from observability import GenAIMetricsPublisher, trace_request
+from cost_optimization import (analyze_query_complexity, calculate_response_limits, compress_prompt)
 
 metrics_publisher = GenAIMetricsPublisher()
 
@@ -73,18 +74,15 @@ def cache_put(query, answer, model_id):
         log.exception("cache write failed")
 
 
-def choose_model(query, latency="standard"):
-    tier = (latency or "standard").lower()
-    if tier not in models:
-        tier = "standard"
-    tokens = {"low": 350, "standard": 900, "high": 1600}[tier]
-    if len(query.split()) < 5:
-        tokens = min(tokens, 300)
-    temperature = 0.2 if any(
-        word in query.lower()
-        for word in ("how", "explain", "difference", "compare", "error", "troubleshoot")
-    ) else 0.4
-    return models[tier], tokens, temperature
+def choose_model(query, latency="auto"):
+    requested = (latency or "auto").lower()
+    if requested == "auto":
+        complexity = analyze_query_complexity(query)
+        tier = {"simple": "low", "medium": "standard", "complex": "high"}[complexity]
+    else:
+        tier = requested if requested in models else "standard"
+    limits = calculate_response_limits(query)
+    return models[tier], limits["max_tokens"], limits["temperature"]
 
 
 def retrieve_context(query):
@@ -117,7 +115,7 @@ def make_prompt(query, context):
             "\nUse this knowledge-base context and say when it is insufficient:\n"
             + context
         )
-    return instruction + "\n\nCustomer question: " + query
+    return compress_prompt(instruction + "\n\nCustomer question: " + query)
 
 
 def invoke(prompt, model_id, tokens, temperature):
@@ -251,7 +249,7 @@ def handler(event, context):
         data = parse_event_body(event)
         if "workflow" in data:
             return http_response(200, run_workflow(data["workflow"]))
-        result = answer(data.get("query", ""), data.get("latency", "standard"))
+        result = answer(data.get("query", ""), data.get("latency", "auto"))
         metrics_publisher.track_request(
             request_id=getattr(context, "aws_request_id", "unknown"),
             model_id=result.get("model_id", "unknown"),
